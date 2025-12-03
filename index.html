@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamlock</title>
+
+<!--  ICONES (FontAwesome) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+
+<style>
+
+/*  ESTILS GENERALS DEL COS */
+body {
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #e5008c;
+    color: white;
+}
+
+/*  ESTIL GENERAL DE TOTES LES SECCIONS */
+.seccio {
+    flex: 1;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    font-size: 4vmax;
+    text-align: center;
+}
+
+/*  SECCIÓ QUE ES MOSTRA AL PRINCIPI (LOGIN) */
+#seccio_0 { display: flex; }
+
+/*  ESTIL DE LA SECCIÓ LOGIN */
+#seccio_0 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 4vmax;
+}
+
+/*  FORMULARI DE CREDENCIALS */
+#credencials {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    font-size: 3vmax;
+    margin: 5vmin;
+}
+#credencials div {
+    margin-bottom: 1vmin;
+}
+#credencials input {
+    max-width: 20vmax;
+    font-size: 3vmax;
+}
+
+/* BOTONS LOGIN */
+#botons_sessio {
+    display: flex;
+    align-items: center;
+}
+#botons_sessio button {
+    font-size: 3vmax;
+    padding: 2vmin;
+    margin: 1vmin;
+}
+
+/* TEXT DE COMENTARIS */
+textarea {
+    width: 80%;
+    height: 200px;
+    padding: 10px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    resize: none;
+}
+
+/* MENU PRINCIPAL */
+#menu {
+    display: flex;
+    background: #000;
+}
+#menu i {
+    flex: 1;
+    padding: 25px 0;
+    font-size: 3rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+#menu i:hover {
+    background: #444;
+}
+
+@media (orientation: landscape) {
+    body { flex-direction: row-reverse; }
+    #menu {
+        flex-direction: column;
+        width: 80px;
+        height: 100%;
+    }
+}
+
+/*   MENÚ A BAIX EN VERTICAL */
+@media (orientation: portrait) {
+    body { flex-direction: column; }
+    #menu {
+        height: 80px;
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SECCIONS DE LA WEB  -->
+
+<!--  SECCIÓ 0: LOGIN -->
+<div id="seccio_0" class="seccio">
+  <div>Inici de sessió</div>
+
+  <div id="credencials">
+    <div>
+      <label for="nom_usuari">Nom d'usuari</label>
+      <input type="text" id="nom_usuari">
+    </div>
+    <div>
+      <label for="contrasenya">Contrasenya</label>
+      <input type="password" id="contrasenya">
+    </div>
+  </div>
+
+  <div id="botons_sessio">
+    <button>Inicia sessió</button>
+    <button>Nou usuari</button>
+  </div>
+</div>
+
+<!-- SECCIÓ 1: PORTADA -->
+<div id="seccio_1" class="seccio">Dreamlock</div>
+
+<!--  SECCIÓ 2: DORMIR -->
+<div id="seccio_2" class="seccio">Dormir</div>
+
+<!--  SECCIÓ 3: DESPERTAR-SE -->
+<div id="seccio_3" class="seccio">Despertar-se</div>
+
+<!-- SECCIÓ 4: COMENTARIS -->
+<div id="seccio_4" class="seccio">
+    <h2>Comentaris</h2>
+    <textarea placeholder="Escriu el teu comentari aquí..."></textarea>
+</div>
+
+<!--  SECCIÓ 5: SORTIDA -->
+<div id="seccio_5" class="seccio">
+    <p>Pots tancar la web des del navegador.</p>
+</div>
+
+<!--  MENÚ INFERIOR / LATERAL  -->
+<div id="menu">
+    <i data-target="seccio_0" class="fa-solid fa-user"></i>
+    <i data-target="seccio_1" class="fa-solid fa-house"></i>
+    <i data-target="seccio_2" class="fa-solid fa-moon"></i>
+    <i data-target="seccio_3" class="fa-solid fa-sun"></i>
+    <i data-target="seccio_4" class="fa-solid fa-comment"></i>
+    <i data-target="seccio_5" class="fa-solid fa-right-from-bracket"></i>
+</div>
+
+<!--  PER CANVIAR DE SECCIÓ  -->
+<script>
+    // CANVI DE SECCIONS FENT CLIC AL MENÚ
+    const sections = document.querySelectorAll(".seccio");
+    document.querySelectorAll("#menu i[data-target]").forEach(btn => {
+        btn.onclick = () => {
+            sections.forEach(s => s.style.display = "none");
+            document.getElementById(btn.dataset.target).style.display = "flex";
+        };
+    });
+</script>
+
+</body>
+</html>
